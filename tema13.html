@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tema 1.3 | Lenguajes de Programación y DBMS</title>
+
+  <!-- Fuente -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{background:#f5f7fa;color:#333;overflow-x:hidden}
+
+    /* HEADER */
+    header{
+      background:#0b1f3a;
+      padding:15px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      color:#fff
+    }
+    .logo-container{display:flex;align-items:center;gap:10px}
+    .logo-container img{width:50px;height:50px;object-fit:contain}
+    header .nav a{
+      background:#0d6efd;color:#fff;padding:10px 18px;border-radius:25px;
+      text-decoration:none;font-weight:600;margin-left:10px;transition:.3s
+    }
+    header .nav a:hover{background:#084298}
+
+    /* HERO */
+    .hero{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:80px 8%;background:linear-gradient(135deg,#0b1f3a,#0d6efd);
+      color:#fff;flex-wrap:wrap
+    }
+    .hero-text{max-width:560px}
+    .hero-text h2{font-size:38px;margin-bottom:20px}
+    .hero-text p{margin-bottom:30px;line-height:1.6}
+    .btn-primary{
+      background:#fff;color:#0d6efd;padding:12px 25px;border-radius:30px;
+      text-decoration:none;font-weight:600
+    }
+    .hero img{
+      max-width:420px;width:100%;border-radius:16px;
+      box-shadow:0 12px 30px rgba(0,0,0,.35)
+    }
+
+    /* SECCIONES */
+    .section{padding:70px 8%}
+    .section h3{font-size:28px;margin-bottom:20px;color:#0b1f3a}
+    .section p{line-height:1.7}
+
+    /* GRIDS */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px}
+    .card{
+      background:#fff;border-radius:20px;padding:18px;
+      box-shadow:0 8px 20px rgba(0,0,0,.06);transition:.3s
+    }
+    .card:hover{transform:translateY(-5px)}
+    .card img{
+      width:100%;height:220px;object-fit:cover;border-radius:15px;margin:10px 0;
+      background:#fff
+    }
+    .card h4{color:#0d6efd;margin-bottom:10px}
+
+    /* SPLIT */
+    .split{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+    .split .img-wrap{
+      width:100%;max-width:520px;border-radius:16px;
+      box-shadow:0 10px 25px rgba(0,0,0,.10);background:#fff;overflow:hidden
+    }
+    .split .img-wrap img{
+      display:block;width:100%;height:auto;object-fit:contain;background:#fff
+    }
+    .split .text{max-width:640px}
+    .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .badge{
+      background:#e9f2ff;color:#0d6efd;padding:6px 10px;border-radius:999px;
+      font-size:12px;font-weight:600
+    }
+
+    /* VIDEO */
+    .video-section{background:#0b1f3a;color:#fff;text-align:center;padding:70px 8%}
+    .video-section h3{margin-bottom:10px}
+    .video-section p{margin-bottom:20px;color:#dbe6ff}
+    .video-wrap{
+      max-width:960px;margin:0 auto;border-radius:16px;overflow:hidden;
+      box-shadow:0 12px 30px rgba(0,0,0,.35);background:#000
+    }
+    .video-wrap iframe{width:100%;height:520px;border:0;display:block}
+
+    /* CONTACTO */
+    .contacto-section{
+      text-align:center;display:flex;flex-direction:column;align-items:center;
+      justify-content:center;padding:80px 8%;background:#eef1f5
+    }
+    .contacto-card{
+      background:#fff;padding:30px;border-radius:20px;
+      box-shadow:0 12px 30px rgba(0,0,0,.08);
+      max-width:560px;width:100%;line-height:1.8
+    }
+
+    /* FOOTER */
+    footer{background:#09172b;color:#ccc;text-align:center;padding:20px;font-size:14px}
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      .hero{flex-direction:column;text-align:center}
+      .video-wrap iframe{height:260px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-container">
+      <img src="img/logo.png" alt="Logo" loading="lazy">
+      <h1>Tema 1.3 · Lenguajes de Programación y DBMS</h1>
+    </div>
+    <nav class="nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#lenguajes">Lenguajes</a>
+      <a href="#dbms">DBMS</a>
+      <a href="#video">Video</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="hero-text">
+      <h2>Fundamentos para construir aplicaciones web modernas</h2>
+      <p>
+        Los lenguajes de programación definen la lógica de las aplicaciones (frontend y backend).
+        Un DBMS organiza, protege y ofrece acceso eficiente a los datos. Juntos hacen posible la web dinámica.
+      </p>
+      <a class="btn-primary" href="#video">Ver video explicativo</a>
+    </div>
+    <!-- Imagen de hero relacionada con código -->
+    <img
+      src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1080&q=80"
+      alt="Código en pantalla relacionado con desarrollo web"
+      loading="eager"
+    >
+  </section>
+
+  <!-- LENGUAJES -->
+  <section id="lenguajes" class="section">
+    <h3>Lenguajes de Programación</h3>
+    <p>
+      En el desarrollo web, distinguimos entre lenguajes que corren en el navegador (frontend)
+      y lenguajes que se ejecutan en el servidor (backend) para procesar datos, conectarse al DBMS
+      y generar contenido dinámico.
+    </p>
+
+    <div class="grid" style="margin-top:25px">
+      <!-- FRONTEND -->
+      <article class="card">
+        <h4>Frontend (lado del cliente)</h4>
+        <img
+          src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1080&q=80"
+          alt="Desarrollo frontend con HTML, CSS y JavaScript"
+          loading="lazy"
+        >
+        <ul style="margin-left:20px;line-height:1.7">
+          <li><strong>HTML</strong>: estructura del contenido.</li>
+          <li><strong>CSS</strong>: diseño y estilos.</li>
+          <li><strong>JavaScript</strong>: interactividad.</li>
+        </ul>
+      </article>
+
+      <!-- BACKEND: IMAGEN DE PYTHON -->
+      <article class="card">
+        <h4>Backend (lado del servidor)</h4>
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg"
+          alt="Logo de Python representando desarrollo backend"
+          loading="lazy"
+          style="background:#fff;object-fit:contain;height:220px"
+        >
+        <ul style="margin-left:20px;line-height:1.7">
+          <li>PHP • <strong>Python</strong> • Java</li>
+          <li>JavaScript (Node.js) • Ruby • C# (.NET)</li>
+        </ul>
+      </article>
+
+      <!-- INTEGRACIÓN -->
+      <article class="card">
+        <h4>Integración</h4>
+        <img
+          src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1080&q=80"
+          alt="Integración entre frontend, backend y datos"
+          loading="lazy"
+        >
+        <p>Unen lógica + diseño + datos para:</p>
+        <ul style="margin-left:20px;line-height:1.7">
+          <li>Procesar formularios y validar usuarios.</li>
+          <li>Consumir APIs y servicios externos.</li>
+          <li>Generar contenido personalizado desde el DBMS.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- DBMS -->
+  <section id="dbms" class="section">
+    <h3>DBMS (Database Management System)</h3>
+    <div class="split" style="margin-top:10px">
+      <div class="text">
+        <p>
+          Un <strong>DBMS</strong> es un software para <strong>crear, administrar, consultar y proteger</strong> bases de datos.
+          Permite almacenar información de forma estructurada y acceder a ella de forma eficiente y segura.
+        </p>
+
+        <h4 style="margin-top:16px;color:#0d6efd">Funciones principales</h4>
+        <ul style="margin-left:20px;line-height:1.8">
+          <li>Almacenamiento estructurado de datos.</li>
+          <li>Acceso eficiente (consultas).</li>
+          <li>Control de seguridad y permisos.</li>
+          <li>Respaldo y recuperación ante fallos.</li>
+        </ul>
+
+        <h4 style="margin-top:16px;color:#0d6efd">Ejemplos comunes</h4>
+        <div class="badges">
+          <span class="badge">MySQL</span>
+          <span class="badge">PostgreSQL</span>
+          <span class="badge">MariaDB</span>
+          <span class="badge">Oracle</span>
+          <span class="badge">SQL Server</span>
+          <span class="badge">MongoDB (NoSQL)</span>
+        </div>
+      </div>
+
+      <!-- IMAGEN CAMBIADA A LOGO DE MYSQL -->
+      <div class="img-wrap">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/en/d/dd/MySQL_logo.svg"
+          alt="Logo de MySQL como ejemplo de DBMS"
+          loading="lazy"
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO (YouTube) -->
+  <section id="video" class="video-section">
+    <h3>Video: Lenguajes de Programación y DBMS</h3>
+    <p>Explicación visual de cómo interactúan los lenguajes y los sistemas de bases de datos.</p>
+
+    <div class="video-wrap">
+      <!-- Modo de privacidad mejorada -->
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/pqfAvZC5clw?rel=0&modestbranding=1&hl=es&iv_load_policy=3"
+        title="Lenguajes de Programación y DBMS"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="contacto-section">
+    <h3>Contacto</h3>
+    <div class="contacto-card">
+      <p><strong>📧 Correo:</strong> contacto@tu-dominio.com</p>
+      <p><strong>🕒 Horario:</strong> Lunes a Viernes 9am - 6pm</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Tema 1.3 – Lenguajes de Programación y DBMS</p>
+  </footer>
+
+</body>
+</html>
+``

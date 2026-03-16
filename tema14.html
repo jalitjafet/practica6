@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tema 1.4 | Instalación y configuración de la plataforma Web en multiplataforma</title>
+
+  <!-- Fuente -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{background:#0c1020;color:#e9edf5;overflow-x:hidden}
+
+    /* HEADER */
+    header{
+      background:#0b1f3a;
+      padding:15px 8%;
+      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;color:#fff
+    }
+    .logo-container{display:flex;align-items:center;gap:12px}
+    .logo-container img{width:46px;height:46px;object-fit:contain}
+    .site-title{font-size:22px;line-height:1.2}
+    header .nav{display:flex;gap:10px;flex-wrap:wrap}
+    header .nav a{
+      background:#2a66ff;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;
+      font-weight:600;transition:.3s;font-size:14px
+    }
+    header .nav a:hover{background:#1850e6}
+
+    /* HERO */
+    .hero{
+      display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+      padding:70px 8%;
+      background:radial-gradient(1200px 600px at 10% -10%, #1640ff33, transparent),
+                 linear-gradient(135deg,#0b1f3a,#0d6efd);
+      color:#fff
+    }
+    .hero-text{max-width:620px}
+    .hero-text h1{font-size:36px;margin-bottom:12px}
+    .hero-text h2{font-size:18px;font-weight:500;opacity:.95;margin-bottom:16px}
+    .hero-text p{margin-bottom:22px;line-height:1.7;color:#e9efff}
+    .btn-primary{
+      display:inline-block;background:#fff;color:#0d2bff;padding:12px 22px;border-radius:28px;
+      text-decoration:none;font-weight:700;box-shadow:0 10px 20px #0006
+    }
+    .hero-figure{max-width:460px;width:100%;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px #0008}
+    .hero-figure img{width:100%;height:auto;display:block}
+
+    /* SECCIONES */
+    .section{padding:64px 8%;background:linear-gradient(180deg,#0c1020,#0f1430)}
+    .section h3{font-size:26px;margin-bottom:18px;color:#dbe6ff}
+    .section p{line-height:1.8;color:#d1daf5}
+
+    /* CARDS GRID */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:18px}
+    .card{
+      background:#0f1536;border-radius:16px;padding:16px;border:1px solid #1f2a5a;
+      box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .2s
+    }
+    .card:hover{transform:translateY(-4px)}
+    .card h4{color:#aecdff;margin-bottom:10px;font-size:18px}
+    .card img{
+      width:100%;height:220px;object-fit:cover;border-radius:12px;margin:10px 0;background:#fff
+    }
+    .card .logo{object-fit:contain !important;padding:10px;background:#fff;border:1px solid #e7ecff;height:220px}
+
+    /* SPLIT */
+    .split{display:flex;align-items:center;gap:36px;flex-wrap:wrap;margin-top:8px}
+    .split .img-wrap{
+      width:100%;max-width:520px;border-radius:16px;overflow:hidden;border:1px solid #1f2a5a;background:#fff
+    }
+    .split .img-wrap img{display:block;width:100%;height:auto;object-fit:contain}
+    .split .text{max-width:680px}
+    .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .badge{
+      background:#1b3fff;color:#dbe6ff;padding:6px 10px;border-radius:999px;
+      font-size:12px;font-weight:700;border:1px solid #3558ff
+    }
+
+    /* VIDEO */
+    .video-section{background:#08122a;color:#fff;text-align:center;padding:70px 8%}
+    .video-section h3{margin-bottom:8px}
+    .video-section p{margin-bottom:18px;color:#cfe0ff}
+    .video-wrap{
+      max-width:960px;margin:0 auto;border-radius:16px;overflow:hidden;
+      box-shadow:0 12px 30px rgba(0,0,0,.45);background:#000;border:1px solid #1f2a5a
+    }
+    .video-wrap iframe{width:100%;height:520px;border:0;display:block}
+
+    /* CONTACTO */
+    .contacto-section{
+      text-align:center;display:flex;flex-direction:column;align-items:center;
+      justify-content:center;padding:70px 8%;background:#0d1330
+    }
+    .contacto-card{
+      background:#0f1536;padding:28px;border-radius:16px;border:1px solid #1f2a5a;
+      box-shadow:0 12px 30px rgba(0,0,0,.25);
+      max-width:560px;width:100%;line-height:1.8;color:#dbe6ff
+    }
+
+    /* FOOTER */
+    footer{background:#071027;color:#a7b7e0;text-align:center;padding:20px;font-size:14px}
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+      .hero{flex-direction:column;text-align:center}
+      .video-wrap iframe{height:260px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-container">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/LAMP_software_bundle.svg"
+           alt="Logo LAMP / Plataforma Web" loading="lazy" referrerpolicy="no-referrer"/>
+      <div class="site-title">Tema 1.4 · Instalación y configuración de la plataforma Web en multiplataforma</div>
+    </div>
+    <nav class="nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#so">1.4.1 SO</a>
+      <a href="#servidor">1.4.2 Servidor Web</a>
+      <a href="#lenguaje">1.4.3 Lenguaje</a>
+      <a href="#web">1.4.4 Web</a>
+      <a href="#dbms">1.4.5 DBMS</a>
+      <a href="#video">Video</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="hero-text">
+      <h1>Plataforma web multiplataforma</h1>
+      <h2>Instala, integra y configura: SO + Servidor Web + Lenguaje + Web + DBMS</h2>
+      <p>
+        Una plataforma web en multiplataforma permite desarrollar y desplegar aplicaciones en
+        <strong>Linux, Windows y macOS</strong> con el mismo código base. La clave es integrar
+        correctamente el <em>sistema operativo</em>, el <em>servidor web</em>, el <em>lenguaje del servidor</em>,
+        los <em>componentes web</em> (HTML/CSS/JS) y el <em>DBMS</em>.
+      </p>
+      <a class="btn-primary" href="#video">Ver video</a>
+    </div>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1593642634315-48f5414c3ad9?auto=format&fit=crop&w=1400&q=80"
+           alt="Centro de datos y servidores" loading="lazy" referrerpolicy="no-referrer"/>
+    </figure>
+  </section>
+
+  <!-- 1.4.1 SISTEMA OPERATIVO -->
+  <section id="so" class="section">
+    <h3>1.4.1. Sistema Operativo</h3>
+    <p>Base estable y segura para ejecutar servicios web. Opciones comunes: Linux, Windows Server y macOS (desarrollo).</p>
+
+    <div class="grid">
+      <article class="card">
+        <h4>Linux (Ubuntu, Debian, CentOS)</h4>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/35/Tux.svg"
+             class="logo" alt="Linux Tux" loading="lazy" referrerpolicy="no-referrer"/>
+        <p>Popular en servidores por estabilidad, seguridad y costo.</p>
+      </article>
+
+      <article class="card">
+        <h4>Windows Server</h4>
+        <!-- Tu imagen local -->
+        <img src="img/windows-server.png" class="logo" alt="Windows Server" loading="lazy"/>
+        <p>Amplio uso empresarial e integración con IIS y .NET.</p>
+      </article>
+
+      <article class="card">
+        <h4>macOS (desarrollo)</h4>
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=80"
+             alt="Ambiente de desarrollo en macOS" loading="lazy" referrerpolicy="no-referrer"/>
+        <p>Frecuente en entornos de desarrollo; menos común en producción.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 1.4.2 SERVIDOR WEB -->
+  <section id="servidor" class="section">
+    <h3>1.4.2. Servidor Web</h3>
+    <p>Recibe solicitudes HTTP/HTTPS, ejecuta lógica del servidor y entrega contenido.</p>
+
+    <div class="grid">
+      <article class="card">
+        <h4>Apache HTTP Server</h4>
+        <!-- Tu imagen local -->
+        <img src="img/apache.png" class="logo" alt="Apache HTTP Server" loading="lazy"/>
+        <p>Extensible, modular y muy extendido.</p>
+      </article>
+
+      <article class="card">
+        <h4>Nginx</h4>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c5/Nginx_logo.svg"
+             class="logo" alt="Nginx Logo" loading="lazy" referrerpolicy="no-referrer"/>
+        <p>Alto rendimiento como proxy inverso y servidor estático.</p>
+      </article>
+
+      <article class="card">
+        <h4>Microsoft IIS</h4>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg"
+             class="logo" alt="Microsoft Logo (IIS)" loading="lazy" referrerpolicy="no-referrer"/>
+        <p>Integrado con Windows Server y ecosistema .NET.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 1.4.3 LENGUAJE DE PROGRAMACIÓN -->
+  <section id="lenguaje" class="section">
+    <h3>1.4.3. Lenguaje de programación</h3>
+    <p>Permite crear aplicaciones dinámicas: procesa formularios, valida usuarios, consume DBMS/APIs y genera contenido.</p>
+
+    <div class="grid">
+      <article class="card">
+        <h4>PHP</h4>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/27/PHP-logo.svg"
+             class="logo" alt="PHP Logo" loading="lazy" referrerpolicy="no-referrer"/>
+        <p>Muy usado con Apache y MySQL (LAMP).</p>
+      </article>
+      <article class="card">
+        <h4>Python</h4>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg"
+             class="logo" alt="Python Logo" loading="lazy" referrerpolicy="no-referrer"/>
+        <p>Frameworks: Django, Flask.</p>
+      </article>
+      <article class="card">
+        <h4>Java</h4>
+        <img src="https://upload.wikimedia.org/wikipedia/en/3/30/Java_programming_language_logo.svg"
+             class="logo" alt="Java Logo" loading="lazy" referrerpolicy="no-referrer"/>
+        <p>Frameworks: Spring, Jakarta EE.</p>
+      </article>
+      <article class="card">
+        <h4>Node.js</h4>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d9/Node.js_logo.svg"
+             class="logo" alt="Node.js Logo" loading="lazy" referrerpolicy="no-referrer"/>
+        <p>JavaScript en servidor, ecosistema npm.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 1.4.4 WEB -->
+  <section id="web" class="section">
+    <h3>1.4.4. Web (Frontend)</h3>
+    <p>Interfaz visible para el usuario: estructura, estilos, interacción y frameworks.</p>
+
+    <div class="grid">
+      <article class="card">
+        <h4>HTML</h4>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/38/HTML5_Badge.svg"
+             class="logo" alt="HTML5 Logo" loading="lazy" referrerpolicy="no-referrer"/>
+        <p>Estructura de la página.</p>
+      </article>
+      <article class="card">
+        <h4>CSS</h4>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/62/CSS3_logo.svg"
+             class="logo" alt="CSS3 Logo" loading="lazy" referrerpolicy="no-referrer"/>
+        <p>Diseño y presentación.</p>
+      </article>
+      <article class="card">
+        <h4>JavaScript</h4>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/99/Unofficial_JavaScript_logo_2.svg"
+             class="logo" alt="JavaScript Logo" loading="lazy" referrerpolicy="no-referrer"/>
+        <p>Interactividad y lógica en el navegador.</p>
+      </article>
+      <article class="card">
+        <h4>Frameworks</h4>
+        <img src="https://images.unsplash.com/photo-1516259762381-22954d7d3ad2?auto=format&fit=crop&w=1400&q=80"
+             alt="Frameworks web" loading="lazy" referrerpolicy="no-referrer"/>
+        <div class="badges">
+          <span class="badge">React</span>
+          <span class="badge">Angular</span>
+          <span class="badge">Vue.js</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 1.4.5 DBMS -->
+  <section id="dbms" class="section">
+    <h3>1.4.5. DBMS</h3>
+    <div class="split">
+      <div class="text">
+        <p>
+          El <strong>DBMS</strong> almacena y gestiona la información del sistema: datos de usuarios, transacciones,
+          consultas eficientes, seguridad y respaldos.
+        </p>
+        <h4 style="margin-top:12px;color:#aecdff">Ejemplos</h4>
+        <div class="badges">
+          <span class="badge">MySQL</span>
+          <span class="badge">PostgreSQL</span>
+          <span class="badge">MariaDB</span>
+          <span class="badge">Oracle</span>
+          <span class="badge">SQL Server</span>
+          <span class="badge">MongoDB (NoSQL)</span>
+        </div>
+      </div>
+
+      <!-- ⬇️ AQUÍ SE CAMBIÓ LA FOTO AL LOGO DE ORACLE -->
+      <div class="img-wrap">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg"
+             alt="Oracle Database" loading="lazy" referrerpolicy="no-referrer"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO (YouTube corregido) -->
+  <section id="video" class="video-section">
+    <h3>Video: LAMP y componentes de la plataforma web</h3>
+    <p>Introducción a Linux + Apache + MySQL + PHP y cómo se integran en una plataforma web.</p>
+
+    <div class="video-wrap">
+      <!-- Privacidad mejorada + permisos; si quieres otro video, cambia el ID -->
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/B-3xgz3C9ZQ?rel=0&modestbranding=1&hl=es"
+        title="Introducción a LAMP"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <p style="margin-top:12px;color:#b9c8ff">
+      Si no se reproduce aquí, ábrelo en
+      <a href="https://www.youtube.com/watch?v=B-3xgz3C9ZQ" target="_blank" rel="noopener noreferrer">YouTube</a>.
+    </p>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="contacto-section">
+    <h3>Contacto</h3>
+    <div class="contacto-card">
+      <p><strong>📧 Correo:</strong> contacto@tu-dominio.com</p>
+      <p><strong>🕒 Horario:</strong> Lunes a Viernes 9am - 6pm</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Tema 1.4 – Instalación y configuración de la plataforma Web en multiplataforma</p>
+  </footer>
+
+</body>
+</html>
